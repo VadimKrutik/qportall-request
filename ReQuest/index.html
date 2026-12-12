@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QPortall ReQuest</title>
+<style>
+:root{
+  --brand:#c800b8;--bg:#f6f7f9;--card:#fff;
+  --text:#181a1f;--muted:#646b77;--bd:#e2e6ec
+}
+*{box-sizing:border-box;font-family:system-ui,sans-serif}
+body{margin:0;background:var(--bg);color:var(--text);padding-bottom:50px}
+header{background:#fff;border-bottom:1px solid var(--bd);padding:10px 14px}
+.hin{max-width:600px;margin:0 auto;display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:800;font-size:18px;cursor:pointer}
+.logo b{color:var(--brand)}
+.sub{font-size:12px;background:#f0f2f5;padding:2px 6px;border-radius:6px;color:var(--muted)}
+.langs{display:flex;gap:4px;background:#f0f2f5;padding:2px;border-radius:8px}
+.lbtn{border:0;background:none;padding:4px 7px;font-size:11px;font-weight:700;border-radius:6px;cursor:pointer;color:var(--muted)}
+.lbtn.act{background:#fff;color:var(--text)}
+main{max-width:600px;margin:14px auto;padding:0 12px}
+.card{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:16px;margin-bottom:12px}
+h1{font-size:17px;margin:0 0 12px;text-align:center}
+label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin:10px 0 5px}
+textarea,input{width:100%;border:1.5px solid var(--bd);border-radius:10px;padding:10px;font-size:15px}
+textarea{min-height:72px}
+input[type="tel"]{direction:ltr;text-align:left;font-weight:600;letter-spacing:.3px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.subtags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;padding:8px;background:#f9fafb;border:1px dashed var(--bd);border-radius:10px}
+.chip{border-radius:99px;padding:5px 11px;font-size:12.5px;font-weight:600;cursor:pointer;border:1px solid transparent}
+.srv{background:#eef8f3;border-color:#bfe3d0;color:#185a3a}
+.srv.act{background:#1e734b;color:#fff}
+.buy{background:#eef4fb;border-color:#c3d8f2;color:#1e4b7a}
+.buy.act{background:#265f99;color:#fff}
+.tim{background:#fdf5e8;border-color:#f0d39e;color:#7a4905}
+.tim.act{background:#b86e08;color:#fff}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dur{display:flex;gap:5px}
+.dbtn{flex:1;border:1.5px solid var(--bd);background:#fff;border-radius:9px;padding:8px 4px;font-size:12px;font-weight:700;cursor:pointer}
+.dbtn.act{background:var(--text);color:#fff;border-color:var(--text)}
+.mcard{border:1.5px solid var(--bd);border-radius:10px;padding:10px;cursor:pointer}
+.mcard.act{border-color:var(--brand);background:#fdf4fc}
+.bmain{width:100%;border:0;border-radius:12px;padding:13px;background:var(--brand);color:#fff;font-size:15px;font-weight:700;cursor:pointer;margin-top:14px}
+.btn{border:1.5px solid var(--bd);background:#fff;border-radius:10px;padding:9px 12px;font-size:13px;font-weight:700;cursor:pointer;text-decoration:none;color:var(--text);display:inline-flex;align-items:center;justify-content:center}
+.bwa{background:#16a34a;color:#fff;border:0;border-radius:10px;padding:10px;font-weight:700;text-decoration:none;flex:1;text-align:center}
+.bcall{background:#1d4ed8;color:#fff;border:0;border-radius:10px;padding:10px;font-weight:700;text-decoration:none;flex:1;text-align:center}
+.bred{border:1.5px solid #fecaca;background:#fef2f2;color:#d92d20;border-radius:10px;padding:9px;font-size:13px;font-weight:700;cursor:pointer}
+.hide{display:none!important}
+.offer{border:1px solid var(--bd);border-radius:10px;padding:10px;margin-bottom:8px}
+.hist{display:flex;justify-content:space-between;align-items:center;padding:9px 10px;border:1px solid var(--bd);border-radius:10px;margin-bottom:6px;cursor:pointer}
+.hint{font-size:11.5px;color:var(--muted);margin-top:4px}
+.toast{position:fixed;bottom:45px;left:50%;transform:translateX(-50%);background:#181a1f;color:#fff;padding:8px 16px;border-radius:99px;font-size:13px;opacity:0;transition:.2s;pointer-events:none;z-index:99;text-align:center;max-width:90%}
+.toast.show{opacity:1}
+footer{position:fixed;bottom:0;left:0;right:0;padding:6px 14px;font-size:11px;color:var(--muted);background:#f6f7f9;display:flex;justify-content:space-between}
+</style>
+</head>
+<body>
+<header>
+  <div class="hin">
+    <div class="logo" id="btnHome"><b>Q</b>Portall <span class="sub">ReQuest</span></div>
+    <div class="langs">
+      <button type="button" class="lbtn act" data-l="ru">RU</button>
+      <button type="button" class="lbtn" data-l="he">HE</button>
+      <button type="button" class="lbtn" data-l="en">EN</button>
+    </div>
+  </div>
+</header>
+<main>
+  <div id="vCreate">
+    <div class="card">
+      <h1 id="tTitle">Создать заявку</h1>
+      <label id="tTask">Что нужно сделать или купить?</label>
+      <textarea id="inpTask"></textarea>
+      <div class="tags" id="tags1"></div>
+      <div class="tags" id="tags2"></div>
+      <div class="subtags hide" id="tags3"></div>
+      <div class="row2">
+        <div>
+          <label id="tCity">Город</label>
+          <input id="inpCity" type="text">
+        </div>
+        <div>
+          <label id="tDur">Срок</label>
+          <div class="dur">
+            <button type="button" class="dbtn" data-h="24">24ч</button>
+            <button type="button" class="dbtn act" data-h="168">7д</button>
+            <button type="button" class="dbtn" data-h="720">30д</button>
+          </div>
+        </div>
+      </div>
+      <label id="tMode">Связь</label>
+      <div class="row2">
+        <div class="mcard act" id="mHid">
+          <b id="tMh">Без звонков</b>
+          <div style="font-size:11px;color:#646b77" id="tMhd">Номер скрыт, ждём отклики</div>
+        </div>
+        <div class="mcard" id="mUrg">
+          <b id="tMu">Срочно</b>
+          <div style="font-size:11px;color:#646b77" id="tMud">Кнопки звонка и WhatsApp</div>
+        </div>
+      </div>
+      <div id="boxPhone" class="hide">
+        <label id="tPh">Ваш телефон / WhatsApp</label>
+        <input id="inpPhone" type="tel" value="+972 ">
+        <div class="hint" id="tPhHint">9 цифр без нуля в начале, например: +972 53 123 4567</div>
+      </div>
+      <button type="button" class="bmain" id="btnPub">Создать заявку</button>
+    </div>
+    <div id="cHist" class="card hide">
+      <b id="tHist" style="font-size:13px">Мои заявки:</b>
+      <div id="lHist" style="margin-top:8px"></div>
+    </div>
+  </div>
+
+  <div id="vReq" class="hide">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;margin-bottom:8px">
+        <span id="rStat" style="font-weight:700;font-size:12px"></span>
+        <span id="rTime" style="font-size:12px;color:#646b77"></span>
+      </div>
+      <div id="rCity" style="font-size:12px;color:#646b77;font-weight:700"></div>
+      <div id="rText" style="font-size:17px;font-weight:700;margin:6px 0 12px"></div>
+      <div id="rUrg" class="hide" style="display:flex;gap:8px;margin-bottom:10px">
+        <a id="aWa" class="bwa" target="_blank">WhatsApp</a>
+        <a id="aCall" class="bcall">Позвонить</a>
+      </div>
+      <div id="rOwn" class="hide" style="border-top:1px solid var(--bd);padding-top:10px">
+        <div style="display:flex;gap:6px;margin-bottom:8px">
+          <button type="button" class="bred" style="flex:1" id="btnClose">Закрыть</button>
+          <button type="button" class="btn" style="flex:1" id="btnExt7">+7д</button>
+          <button type="button" class="btn" style="flex:1" id="btnExt30">+30д</button>
+        </div>
+        <div style="display:flex;gap:6px">
+          <button type="button" class="btn" style="flex:1" id="btnSh">Ссылка для чата</button>
+          <button type="button" class="btn" style="flex:1" id="btnAd">Мой ключ</button>
+        </div>
+      </div>
+      <div id="rVis" class="hide" style="border-top:1px solid var(--bd);padding-top:10px;display:flex;gap:6px">
+        <button type="button" class="btn" style="flex:1" id="btnFw">Переслать</button>
+        <button type="button" class="btn" id="btnNew">+</button>
+      </div>
+    </div>
+
+    <div id="cOffers" class="card hide">
+      <b id="tOfs">Отклики:</b>
+      <div id="lOffers" style="margin-top:8px"></div>
+    </div>
+
+    <div id="cSend" class="card hide">
+      <b id="tSo">Оставить отклик</b>
+      <form id="fOffer">
+        <label id="tOn">Имя</label>
+        <input id="oName" required>
+        <label id="tOp">WhatsApp / Телефон</label>
+        <input id="oPhone" type="tel" value="+972 " required>
+        <div class="hint" id="tPhHint2">9 цифр без нуля в начале, например: +972 53 123 4567</div>
+        <label id="tOpr">Цена / срок</label>
+        <input id="oPrice">
+        <label id="tOm">Комментарий</label>
+        <input id="oMsg" required>
+        <label id="tOl">Сайт / QPage</label>
+        <input id="oLink" type="url" placeholder="https://...">
+        <button type="submit" class="bmain" id="tSb">Отправить</button>
+      </form>
+    </div>
+  </div>
+</main>
+<footer><span>Powered by QPortall</span><span>ReQuest</span></footer>
+<div id="toast" class="toast"></div>
+
+<script>
+const DB = "https://qportall-shop-default-rtdb.europe-west1.firebasedatabase.app";
+let lang = localStorage.getItem("qp_l") || "ru";
+let dur = 168;
+let mode = "hidden";
+let sel = [];
+let actTop = null;
+let rId = null;
+let aKey = null;
+let rData = null;
+
+const TXT = {
+  ru: {
+    tTitle: "Создать заявку", tTask: "Что нужно сделать или купить?",
+    tCity: "Город", tDur: "Срок", tMode: "Связь",
+    tMh: "Без звонков", tMhd: "Номер скрыт, ждём отклики",
+    tMu: "Срочно", tMud: "Кнопки звонка и WhatsApp",
+    tPh: "Ваш телефон / WhatsApp",
+    tPhHint: "9 цифр без нуля в начале, например: +972 53 123 4567",
+    tPhHint2: "9 цифр без нуля в начале, например: +972 53 123 4567",
+    btnPub: "Создать заявку", tHist: "Мои заявки:",
+    btnClose: "Закрыть", btnSh: "Ссылка для чата",
+    btnAd: "Мой ключ", btnFw: "Переслать",
+    tOfs: "Отклики:", tSo: "Оставить отклик", tOn: "Имя",
+    tOp: "WhatsApp / Телефон", tOpr: "Цена / срок",
+    tOm: "Комментарий", tOl: "Сайт / QPage", tSb: "Отправить",
+    open: "Активна", closed: "Закрыта", copied: "Скопировано!",
+    badPhone: "Проверьте номер: после +972 нужно 9 цифр без нуля (пример: +972 53 123 4567)",
+    waHi: "Здравствуйте! По заявке QPortall ReQuest: "
+  },
+  he: {
+    tTitle: "יצירת בקשה", tTask: "מה צריך לעשות או לקנות?",
+    tCity: "עיר", tDur: "תוקף", tMode: "קשר",
+    tMh: "ללא שיחות", tMhd: "המספר מוסתר",
+    tMu: "דחוף", tMud: "חיוג ו-WhatsApp",
+    tPh: "טלפון / WhatsApp",
+    tPhHint: "9 ספרות ללא אפס בהתחלה, לדוגמה: +972 53 123 4567",
+    tPhHint2: "9 ספרות ללא אפס בהתחלה, לדוגמה: +972 53 123 4567",
+    btnPub: "צור קישור", tHist: "הבקשות שלי:",
+    btnClose: "סגור", btnSh: "קישור לשיתוף",
+    btnAd: "קישור ניהול", btnFw: "העבר",
+    tOfs: "הצעות:", tSo: "הגשת הצעה", tOn: "שם",
+    tOp: "WhatsApp / טלפון", tOpr: "מחיר",
+    tOm: "הערה", tOl: "אתר / QPage", tSb: "שלח",
+    open: "פעילה", closed: "סגורה", copied: "הועתק!",
+    badPhone: "בדוק מספר: אחרי +972 יש להזין 9 ספרות ללא 0 (לדוגמה: +972 53 123 4567)",
+    waHi: "שלום! לגבי הבקשה ב-QPortall ReQuest: "
+  },
+  en: {
+    tTitle: "Create Request", tTask: "What do you need?",
+    tCity: "City", tDur: "Duration", tMode: "Contact",
+    tMh: "No Calls", tMhd: "Phone hidden",
+    tMu: "Urgent", tMud: "Call & WhatsApp",
+    tPh: "Phone / WhatsApp",
+    tPhHint: "9 digits without leading 0, e.g. +972 53 123 4567",
+    tPhHint2: "9 digits without leading 0, e.g. +972 53 123 4567",
+    btnPub: "Create Link", tHist: "My requests:",
+    btnClose: "Close", btnSh: "Share link",
+    btnAd: "My key", btnFw: "Forward",
+    tOfs: "Offers:", tSo: "Send Offer", tOn: "Name",
+    tOp: "WhatsApp / Phone", tOpr: "Price",
+    tOm: "Comment", tOl: "Site / QPage", tSb: "Send",
+    open: "Active", closed: "Closed", copied: "Copied!",
+    badPhone: "Check phone: enter 9 digits after +972 without 0 (e.g. +972 53 123 4567)",
+    waHi: "Hi! Regarding QPortall ReQuest: "
+  }
+};
+
+const T1 = [
+  { id: "srv", c: "srv", ru: "Услуга", he: "שירות", en: "Service" },
+  { id: "buy", c: "buy", ru: "Покупка", he: "קנייה", en: "Buy" },
+  { id: "urg", c: "tim", ru: "Срочно", he: "דחוף", en: "Urgent" },
+  { id: "tmr", c: "tim", ru: "Завтра", he: "מחר", en: "Tomorrow" },
+  { id: "sn", c: "tim", ru: "В ближайшее время", he: "בקרוב", en: "Soon" }
+];
+
+const T2 = [
+  {
+    id: "rep", c: "srv", ru: "Ремонт", he: "תיקונים", en: "Repair",
+    s: [
+      { ru: "Покраска", he: "צביעה", en: "Paint" },
+      { ru: "Сантехника", he: "אינסטלציה", en: "Plumbing" },
+      { ru: "Электрика", he: "חשמל", en: "Electric" },
+      { ru: "Кондиционер", he: "מיזוג", en: "AC" }
+    ]
+  },
+  {
+    id: "aut", c: "srv", ru: "Авто / Трансфер", he: "רכב", en: "Auto",
+    s: [
+      { ru: "В аэропорт", he: "לשדה", en: "Airport" },
+      { ru: "Аккумулятор", he: "מצבר", en: "Battery" },
+      { ru: "Автосервис", he: "מוסך", en: "Mechanic" }
+    ]
+  },
+  {
+    id: "mov", c: "srv", ru: "Перевозка", he: "הובלות", en: "Moving",
+    s: [
+      { ru: "Переезд", he: "הובלת דירה", en: "Move" },
+      { ru: "Грузчики", he: "סבלים", en: "Loaders" }
+    ]
+  },
+  {
+    id: "hom", c: "srv", ru: "Жильё", he: "דיור", en: "Housing",
+    s: [
+      { ru: "Снять", he: "להשכיר", en: "Rent" },
+      { ru: "Купить", he: "לקנות", en: "Buy" },
+      { ru: "Уборка", he: "ניקיון", en: "Clean" }
+    ]
+  },
+  {
+    id: "tch", c: "buy", ru: "Техника / Товары", he: "ציוד", en: "Goods",
+    s: [
+      { ru: "Электроника", he: "אלקטרוניקה", en: "Tech" },
+      { ru: "Мебель", he: "ריהוט", en: "Furniture" },
+      { ru: "Автотовары", he: "חלקי רכב", en: "Auto parts" }
+    ]
+  }
+];
+
+function toast(m) {
+  const e = document.getElementById("toast");
+  e.textContent = m;
+  e.classList.add("show");
+  setTimeout(() => e.classList.remove("show"), 3000);
+}
+
+function normalizePhone(raw) {
+  let d = String(raw || "").replace(/[^\d]/g, "");
+  if (d.startsWith("9720")) d = "972" + d.slice(4);
+  if (d.startsWith("0") && d.length === 10) d = "972" + d.slice(1);
+  if (!d.startsWith("972") && d.length === 9 && d.startsWith("5")) {
+    d = "972" + d;
+  }
+  if (d.startsWith("972")) {
+    const rest = d.slice(3);
+    if (rest.length !== 9 || rest.startsWith("0")) return null;
+    return "+" + d;
+  }
+  if (d.length < 10 || d.length > 15) return null;
+  return "+" + d;
+}
+
+function attachPhoneGuard(el) {
+  el.addEventListener("focus", () => {
+    if (!el.value.trim()) el.value = "+972 ";
+  });
+  el.addEventListener("input", () => {
+    let v = el.value;
+    if (v.startsWith("+972 0")) el.value = "+972 " + v.slice(6);
+    else if (v.startsWith("+9720")) el.value = "+972 " + v.slice(5);
+  });
+}
+
+function waUrl(phone, text) {
+  const digits = String(phone || "").replace(/[^\d]/g, "");
+  const msg = encodeURIComponent(TXT[lang].waHi + (text || ""));
+  return "https://api.whatsapp.com/send?phone=" + digits + "&text=" + msg;
+}
+
+function setLang(l) {
+  lang = l;
+  localStorage.setItem("qp_l", l);
+  document.documentElement.dir = l === "he" ? "rtl" : "ltr";
+  document.querySelectorAll(".lbtn").forEach(b => {
+    b.classList.toggle("act", b.dataset.l === l);
+  });
+  const d = TXT[l];
+  Object.keys(d).forEach(k => {
+    const el = document.getElementById(k);
+    if (el) el.textContent = d[k];
+  });
+  drawTags();
+  drawHist();
+  if (rData) drawReq();
+}
+
+function makeChip(txt, cls, on, fn) {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "chip " + cls + (on ? " act" : "");
+  b.textContent = on ? txt + " ×" : txt;
+  b.addEventListener("click", fn);
+  return b;
+}
+
+function drawTags() {
+  const r1 = document.getElementById("tags1");
+  const r2 = document.getElementById("tags2");
+  const r3 = document.getElementById("tags3");
+  r1.innerHTML = "";
+  r2.innerHTML = "";
+  r3.innerHTML = "";
+
+  T1.forEach(it => {
+    const w = it[lang];
+    r1.appendChild(makeChip(w, it.c, sel.includes(w), () => togTag(w)));
+  });
+
+  T2.forEach(it => {
+    const w = it[lang];
+    const on = sel.includes(w);
+    r2.appendChild(makeChip(w, it.c, on, () => {
+      actTop = actTop === it.id ? null : it.id;
+      togTag(w);
+    }));
+  });
+
+  const top = T2.find(x => x.id === actTop);
+  if (top) {
+    r3.classList.remove("hide");
+    top.s.forEach(sb => {
+      const w = sb[lang];
+      r3.appendChild(makeChip(w, top.c, sel.includes(w), () => togTag(w)));
+    });
+  } else {
+    r3.classList.add("hide");
+  }
+}
+
+function togTag(w) {
+  const i = sel.indexOf(w);
+  if (i > -1) sel.splice(i, 1);
+  else sel.push(w);
+  const inp = document.getElementById("inpTask");
+  const parts = inp.value.split(" — ");
+  const man = parts.length > 1 ? parts[1] : (inp.dataset.p === "1" ? "" : inp.value);
+  if (sel.length) {
+    inp.value = sel.join(", ") + " — " + man;
+    inp.dataset.p = "1";
+  } else {
+    inp.value = man;
+    inp.dataset.p = "0";
+  }
+  drawTags();
+}
+
+function setDur(h) {
+  dur = h;
+  document.querySelectorAll(".dbtn").forEach(b => {
+    b.classList.toggle("act", Number(b.dataset.h) === h);
+  });
+}
+
+function setMode(m) {
+  mode = m;
+  document.getElementById("mHid").classList.toggle("act", m === "hidden");
+  document.getElementById("mUrg").classList.toggle("act", m === "urgent");
+  document.getElementById("boxPhone").classList.toggle("hide", m !== "urgent");
+  if (m === "urgent") {
+    const phEl = document.getElementById("inpPhone");
+    if (!phEl.value.trim()) phEl.value = "+972 ";
+  }
+}
+
+function getLocalMap() {
+  try { return JSON.parse(localStorage.getItem("qp_reqs") || "{}"); }
+  catch (e) { return {}; }
+}
+
+function saveLocalReq(data) {
+  const map = getLocalMap();
+  map[data.id] = data;
+  localStorage.setItem("qp_reqs", JSON.stringify(map));
+}
+
+function drawHist() {
+  const map = getLocalMap();
+  const list = Object.values(map).sort((a, b) => (b.cr || 0) - (a.cr || 0));
+  const box = document.getElementById("cHist");
+  const el = document.getElementById("lHist");
+  if (!list.length) {
+    box.classList.add("hide");
+    return;
+  }
+  box.classList.remove("hide");
+  el.innerHTML = "";
+  list.slice(0, 10).forEach(item => {
+    const row = document.createElement("div");
+    row.className = "hist";
+    const span = document.createElement("span");
+    span.style.fontWeight = "600";
+    span.style.fontSize = "13.5px";
+    span.textContent = item.text;
+    const arr = document.createElement("b");
+    arr.style.color = "var(--brand)";
+    arr.textContent = "→";
+    row.append(span, arr);
+    row.addEventListener("click", () => {
+      location.hash = "req=" + item.id + "&key=" + item.key;
+    });
+    el.appendChild(row);
+  });
+}
+
+async function makeReq() {
+  const txt = document.getElementById("inpTask").value.trim().replace(/ — $/, "");
+  if (!txt) {
+    toast("Напишите текст или выберите теги");
+    return;
+  }
+  let cleanPhone = "";
+  if (mode === "urgent") {
+    cleanPhone = normalizePhone(document.getElementById("inpPhone").value);
+    if (!cleanPhone) {
+      toast(TXT[lang].badPhone);
+      return;
+    }
+  }
+  const id = Math.random().toString(36).slice(2, 9);
+  const key = Math.random().toString(36).slice(2, 10);
+  const data = {
+    id, key, text: txt,
+    city: document.getElementById("inpCity").value.trim(),
+    mode, phone: cleanPhone,
+    stat: "open", cr: Date.now(), exp: Date.now() + dur * 3600000
+  };
+  saveLocalReq(data);
+  try {
+    await fetch(DB + "/requests/" + id + ".json", {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data)
+    });
+  } catch (e) {}
+  location.hash = "req=" + id + "&key=" + key;
+}
+
+function route() {
+  const p = new URLSearchParams(location.hash.slice(1));
+  rId = p.get("req");
+  aKey = p.get("key");
+  if (!rId) {
+    document.getElementById("vCreate").classList.remove("hide");
+    document.getElementById("vReq").classList.add("hide");
+    drawHist();
+    return;
+  }
+  document.getElementById("vCreate").classList.add("hide");
+  document.getElementById("vReq").classList.remove("hide");
+  loadReq();
+}
+
+async function loadReq() {
+  let d = null;
+  try {
+    const res = await fetch(DB + "/requests/" + rId + ".json");
+    const ans = await res.json();
+    if (res.ok && ans && !ans.error && ans.text) d = ans;
+  } catch (e) {}
+  if (!d) d = getLocalMap()[rId] || null;
+  if (!d) return;
+
+  if (d.stat === "open" && Date.now() > d.exp) {
+    d.stat = "closed";
+    d.phone = "";
+    saveLocalReq(d);
+    fetch(DB + "/requests/" + rId + ".json", {
+      method: "PATCH",
+      body: JSON.stringify({ stat: "closed", phone: "" })
+    }).catch(() => {});
+  }
+  rData = d;
+  drawReq();
+}
+
+function drawReq() {
+  const own = Boolean(aKey && rData.key === aKey);
+  const open = rData.stat === "open" && Date.now() <= rData.exp;
+  const st = document.getElementById("rStat");
+  st.textContent = open ? TXT[lang].open : TXT[lang].closed;
+  st.style.color = open ? "#16a34a" : "#646b77";
+  document.getElementById("rTime").textContent = open ? Math.ceil((rData.exp - Date.now()) / 3600000) + "h" : "";
+  document.getElementById("rCity").textContent = rData.city || "";
+  document.getElementById("rText").textContent = rData.text;
+
+  const urg = document.getElementById("rUrg");
+  if (open && rData.mode === "urgent" && rData.phone) {
+    urg.classList.remove("hide");
+    document.getElementById("aWa").href = waUrl(rData.phone, rData.text);
+    document.getElementById("aCall").href = "tel:" + rData.phone;
+  } else {
+    urg.classList.add("hide");
+  }
+
+  document.getElementById("rOwn").classList.toggle("hide", !own);
+  document.getElementById("rVis").classList.toggle("hide", own);
+  document.getElementById("cOffers").classList.toggle("hide", !own);
+  document.getElementById("cSend").classList.toggle("hide", own || !open || rData.mode !== "hidden");
+
+  if (own) {
+    const box = document.getElementById("lOffers");
+    box.innerHTML = "";
+    const ofs = rData.offers ? Object.values(rData.offers) : [];
+    if (!ofs.length) {
+      box.textContent = "Пока нет откликов";
+      box.style.fontSize = "13px";
+      box.style.color = "#646b77";
+    }
+    ofs.forEach(o => {
+      const d = document.createElement("div");
+      d.className = "offer";
+      const top = document.createElement("div");
+      top.style.fontWeight = "700";
+      top.textContent = o.name + (o.price ? " (" + o.price + ")" : "");
+      const msg = document.createElement("div");
+      msg.textContent = o.msg;
+      const act = document.createElement("div");
+      act.style.cssText = "display:flex;gap:6px;margin-top:6px";
+      const wa = document.createElement("a");
+      wa.className = "bwa";
+      wa.target = "_blank";
+      wa.href = waUrl(o.phone, rData.text);
+      wa.textContent = "WhatsApp";
+      act.appendChild(wa);
+      if (o.link) {
+        const lk = document.createElement("a");
+        lk.className = "btn";
+        lk.target = "_blank";
+        lk.href = o.link;
+        lk.textContent = "Site";
+        act.appendChild(lk);
+      }
+      d.append(top, msg, act);
+      box.appendChild(d);
+    });
+  }
+}
+
+document.querySelectorAll(".lbtn").forEach(b => {
+  b.addEventListener("click", () => setLang(b.dataset.l));
+});
+document.querySelectorAll(".dbtn").forEach(b => {
+  b.addEventListener("click", () => setDur(Number(b.dataset.h)));
+});
+document.getElementById("mHid").addEventListener("click", () => setMode("hidden"));
+document.getElementById("mUrg").addEventListener("click", () => setMode("urgent"));
+document.getElementById("btnPub").addEventListener("click", makeReq);
+
+attachPhoneGuard(document.getElementById("inpPhone"));
+attachPhoneGuard(document.getElementById("oPhone"));
+
+document.getElementById("btnClose").addEventListener("click", () => {
+  if (rData) { rData.stat = "closed"; rData.phone = ""; saveLocalReq(rData); }
+  fetch(DB + "/requests/" + rId + ".json", {
+    method: "PATCH",
+    body: JSON.stringify({ stat: "closed", phone: "" })
+  }).finally(loadReq);
+});
+
+document.getElementById("btnExt7").addEventListener("click", () => {
+  const exp = Date.now() + 168 * 3600000;
+  if (rData) { rData.stat = "open"; rData.exp = exp; saveLocalReq(rData); }
+  fetch(DB + "/requests/" + rId + ".json", {
+    method: "PATCH",
+    body: JSON.stringify({ stat: "open", exp })
+  }).finally(loadReq);
+});
+
+document.getElementById("btnExt30").addEventListener("click", () => {
+  const exp = Date.now() + 720 * 3600000;
+  if (rData) { rData.stat = "open"; rData.exp = exp; saveLocalReq(rData); }
+  fetch(DB + "/requests/" + rId + ".json", {
+    method: "PATCH",
+    body: JSON.stringify({ stat: "open", exp })
+  }).finally(loadReq);
+});
+
+document.getElementById("fOffer").addEventListener("submit", e => {
+  e.preventDefault();
+  const cleanPhone = normalizePhone(document.getElementById("oPhone").value);
+  if (!cleanPhone) {
+    toast(TXT[lang].badPhone);
+    return;
+  }
+  const o = {
+    name: document.getElementById("oName").value,
+    phone: cleanPhone,
+    price: document.getElementById("oPrice").value,
+    msg: document.getElementById("oMsg").value,
+    link: document.getElementById("oLink").value
+  };
+  fetch(DB + "/requests/" + rId + "/offers.json", {
+    method: "POST",
+    body: JSON.stringify(o)
+  }).then(() => {
+    e.target.reset();
+    document.getElementById("oPhone").value = "+972 ";
+    toast("Отклик отправлен!");
+  });
+});
+
+function copyUrl(u) {
+  navigator.clipboard.writeText(u);
+  toast(TXT[lang].copied);
+}
+
+document.getElementById("btnSh").addEventListener("click", () => {
+  copyUrl(location.href.split("#")[0] + "#req=" + rId);
+});
+document.getElementById("btnFw").addEventListener("click", () => {
+  copyUrl(location.href.split("#")[0] + "#req=" + rId);
+});
+document.getElementById("btnAd").addEventListener("click", () => {
+  copyUrl(location.href.split("#")[0] + "#req=" + rId + "&key=" + aKey);
+});
+
+function goHome() {
+  location.hash = "";
+  sel = [];
+  actTop = null;
+  document.getElementById("inpTask").value = "";
+  route();
+}
+
+document.getElementById("btnHome").addEventListener("click", goHome);
+document.getElementById("btnNew").addEventListener("click", goHome);
+window.addEventListener("hashchange", route);
+
+setLang(lang);
+route();
+</script>
+</body>
+</html>
